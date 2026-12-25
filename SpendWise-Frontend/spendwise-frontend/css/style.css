@@ -66,6 +66,12 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 .stat .value { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
 .stat .value.over { color: var(--over); }
 
+/* ---------- Auth pages ---------- */
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.auth-card { width: 100%; max-width: 400px; }
+.auth-card .brand { display: block; text-align: center; font-size: 1.8rem; margin-bottom: 4px; }
+.auth-card .tagline { text-align: center; color: var(--muted); margin: 0 0 20px; }
+.demo-hint { background: var(--primary-soft); border-radius: 8px; padding: 10px 12px; font-size: .82rem; margin-top: 16px; }
 
 /* ---------- Forms ---------- */
 .field { margin-bottom: 14px; }

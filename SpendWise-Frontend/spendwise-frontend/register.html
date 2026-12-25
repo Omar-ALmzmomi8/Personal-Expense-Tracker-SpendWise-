@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · SpendWise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="card auth-card">
+      <span class="brand">Spend<span>Wise</span></span>
+      <p class="tagline">Create your free account.</p>
+
+      <form id="register-form" novalidate>
+        <div class="form-alert" role="alert" hidden></div>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name">
+          <small class="field-error"></small>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <small class="field-error"></small>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password">
+          <small class="muted small">At least 8 characters, with a capital letter, a small letter and a number.</small>
+          <small class="field-error"></small>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password">
+          <small class="field-error"></small>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+      </form>
+
+      <p class="muted small" style="text-align:center;margin-top:16px">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+    </div>
+  </main>
+  <script src="js/translation8.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pages/register.js"></script>
+</body>
+</html>

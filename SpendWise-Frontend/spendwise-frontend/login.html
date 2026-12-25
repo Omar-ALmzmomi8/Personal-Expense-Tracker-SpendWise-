@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · SpendWise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="card auth-card">
+  <div class="auth-lang-row">
+    <button class="btn btn-ghost btn-sm" id="lang-toggle" data-no-i18n type="button">العربية</button>
+  </div>
+  <span class="brand">Spend<span>Wise</span></span>
+
+      <p class="tagline">Know where your money goes.</p>
+
+      <div id="page-info" class="form-info" hidden></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-alert" role="alert" hidden></div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          <small class="field-error"></small>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password">
+          <small class="field-error"></small>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Log in</button>
+      </form>
+
+      <p class="muted small" style="text-align:center;margin-top:16px">
+        New here? <a href="register.html">Create an account</a>
+      </p>
+      <div id="demo-hint" class="demo-hint" hidden>
+        <strong>Demo accounts</strong><br>
+        User: faisal@student.com / Faisal@123<br>
+        Admin: admin@spendwise.com / Admin@123<br>
+        <a href="#" id="reset-demo">Reset demo data</a>
+      </div>
+    </div>
+  </main>
+  <script src="js/translation8.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>
