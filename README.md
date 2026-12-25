@@ -1,5 +1,50 @@
-# Personal-Expense-Tracker-SpendWise-
-A personal expense tracking system
+# SpendWise — Personal Expense Tracker & Budget Management System
+
+A full-stack web application (**CS3809**) for tracking monthly expenses, setting category-based budgets, and viewing financial reports, complete with an admin panel and full **Arabic (RTL)** and **English (LTR)** localization.
+
+---
+
+## Project Structure
+
+```text
+Personal-Expense-Tracker-SpendWise-/
+├── SpendWise-backend-/spendwise/           # Backend (Java / Spring Boot + MySQL / H2)
+│   ├── src/                                # Source code and automated tests
+│   ├── api-examples.http                   # Ready-to-use API test requests
+│   ├── pom.xml                             # Maven configuration and dependencies
+│   └── README.md                           # Detailed backend documentation
+├── SpendWise-Frontend/spendwise-frontend/  # Frontend (HTML / CSS / JavaScript)
+│   ├── js/                                 # API client, validation, and localization (translation8.js)
+│   ├── css/                                # Stylesheets
+│   ├── *.html                              # App pages (index, login, register, dashboard, expenses, budgets, reports, admin)
+│   └── README.md                           # Detailed frontend documentation
+└── README.md                               # Full project setup guide (this file)
+```
+
+---
+
+## Prerequisites
+
+Make sure the following tools are installed before running the project:
+
+* **Java JDK 17** or newer.
+* **Apache Maven 3.9** (or the built-in Maven integration in VS Code / IntelliJ / Eclipse).
+* **MySQL** (recommended via **XAMPP** with phpMyAdmin) — optional if you only run the temporary in-memory `H2` profile.
+* **VS Code** with the **Live Server** extension (or **PHP** / **Python** to serve the frontend on port `5500`).
+
+---
+
+## How to Run the Full Project
+
+### 1. Clone the Repository
+
+```bash
+git clone [https://github.com/Omar-ALmzmomi8/Personal-Expense-Tracker-SpendWise-.git](https://github.com/Omar-ALmzmomi8/Personal-Expense-Tracker-SpendWise-.git)
+cd Personal-Expense-Tracker-SpendWise-
+```
+
+---
+
 ### 2. Set Up the Database (MySQL)
 
 1. Start both **Apache** and **MySQL** from the **XAMPP** Control Panel.
@@ -36,9 +81,41 @@ mvn spring-boot:run -Dspring-boot.run.profiles=mysql
 
 ---
 
+### 4. Run the Frontend
+
+1. Check **`SpendWise-Frontend/spendwise-frontend/js/config.js`** to ensure it points to the live backend:
+   * `USE_MOCK: false`
+   * `API_BASE_URL` set to `http://localhost:8080/api`
+2. Serve **`SpendWise-Frontend/spendwise-frontend`** on port **`5500`** using either method:
+   * **VS Code Live Server (easiest):** Right-click `login.html` and select **Open with Live Server**.
+   * **Terminal (PHP or Python):**
+     ```bash
+     cd SpendWise-Frontend/spendwise-frontend
+     php -S localhost:5500
+     # Or using Python:
+     # python -m http.server 5500
+     ```
+3. Open your browser and go to:
+   ```text
+   http://localhost:5500/login.html
+   ```
+
+---
+
+## Full System Testing Checklist
+
+Once both servers are running, team members can test every feature in order:
+
+| Module | Test Steps | Expected Result |
+| :--- | :--- | :--- |
+---
+
+## Troubleshooting
+
 * **Backend connection or CORS errors:** Make sure the backend is running on port `8080` and the frontend is served from `http://localhost:5500` (do not open HTML files directly via `file://`). CORS for ports `3000`, `5173`, and `5500` is enabled in `WebConfig`.
 * **Changes are not saved to MySQL:** Confirm that `USE_MOCK` is set to `false` in `js/config.js` and that the backend was started with the `mysql` profile (running without a profile starts the temporary in-memory `H2` database).
 * **MySQL `#1451` error when manually deleting a user in phpMyAdmin:** Due to foreign key constraints, delete the user's linked rows in `expenses`, `budgets`, and `reminders` first, then delete the user from `users`.
+* **Frontend updates not showing after `git pull`:** Press **`Ctrl + F5`** in the browser to perform a hard refresh and clear cached scripts.
 
 ---
 

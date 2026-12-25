@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendWise</title>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</head>
+<body>
+  <script>
+    // Entry point: go to the right page depending on login state and role.
+    window.location.replace(Auth.getToken() ? Auth.homePage() : 'login.html');
+  </script>
+</body>
+</html>
