@@ -130,6 +130,10 @@ td.num, th.num { text-align: right; }
 .bar.warn > div { background: var(--warn); }
 .bar.over > div { background: var(--over); }
 
+/* ---------- Chart ---------- */
+.chart svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; gap: 16px; font-size: .85rem; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
 
 /* ---------- Modal ---------- */
 .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); display: none; align-items: flex-end; justify-content: center; z-index: 50; }

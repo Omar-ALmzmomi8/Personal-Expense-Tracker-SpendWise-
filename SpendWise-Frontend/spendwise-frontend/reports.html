@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports · SpendWise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="app-nav"></header>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Monthly report</h1>
+        <p class="muted" id="report-title"></p>
+      </div>
+      <div class="field" style="margin:0">
+        <label for="month">Month</label>
+        <input id="month" type="month">
+      </div>
+    </div>
+
+    <section class="grid stats">
+      <div class="card stat"><div class="label">Total spent</div><div class="value" id="stat-spent">–</div></div>
+      <div class="card stat"><div class="label">Total budget</div><div class="value" id="stat-budget">–</div></div>
+      <div class="card stat"><div class="label">Top category</div><div class="value" id="stat-top">–</div></div>
+    </section>
+
+    <div class="card chart">
+      <h2>Budget vs actual by category</h2>
+      <div id="chart" class="loading">Loading…</div>
+      <div class="legend">
+        <span><i style="background:#cbd5e1"></i>Budget</span>
+        <span><i style="background:#0f766e"></i>Spent</span>
+        <span><i style="background:#dc2626"></i>Over budget</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Details</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Category</th><th class="num">Spent</th><th class="num">Budget</th><th class="num">Used</th><th class="num">Share of total</th></tr>
+          </thead>
+          <tbody id="report-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/translation8.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/pages/reports.js"></script>
+</body>
+</html>
