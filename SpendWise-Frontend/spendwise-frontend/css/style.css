@@ -129,3 +129,50 @@ td.num, th.num { text-align: right; }
 @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .loading { color: var(--muted); padding: 20px 0; text-align: center; }
+/* ===== دعم اللغة العربية (RTL) ===== */
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+/* عكس الحد الجانبي للبطاقات والتنبيهات في الوضع العربي */
+html[dir="rtl"] .reminder,
+html[dir="rtl"] .reminder-banner,
+html[dir="rtl"] .alert {
+  border-left: none;
+  border-right: 4px solid #0f766e;
+}
+
+/* إبقاء حقول الإيميل وكلمة المرور من اليسار لليمين لسهولة الكتابة */
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="password"] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* زر تبديل اللغة العائم في صفحتي تسجيل الدخول وإنشاء الحساب */
+.lang-floating-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+}
+
+html[dir="rtl"] .lang-floating-btn {
+  right: auto;
+  left: 16px;
+}
+
+.auth-lang-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+html[dir="rtl"] .auth-card .tagline,
+html[dir="rtl"] .auth-card .brand {
+  text-align: center;
+}
