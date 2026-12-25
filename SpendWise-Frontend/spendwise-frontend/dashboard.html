@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · SpendWise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="app-nav"></header>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1 id="greeting">Hello</h1>
+        <p class="muted" id="month-label"></p>
+      </div>
+      <button class="btn btn-primary" id="add-expense-btn">+ Add expense</button>
+    </div>
+
+    <div id="alerts"></div>
+
+    <section class="grid stats">
+      <div class="card stat"><div class="label">Spent this month</div><div class="value" id="stat-spent">–</div></div>
+      <div class="card stat"><div class="label">Total budget</div><div class="value" id="stat-budget">–</div></div>
+      <div class="card stat"><div class="label">Remaining</div><div class="value" id="stat-remaining">–</div></div>
+    </section>
+
+    <section class="grid two-col">
+      <div class="card">
+        <div class="page-head" style="margin-bottom:8px">
+          <h2>Budget status</h2>
+          <a href="budgets.html" class="small">Edit budgets</a>
+        </div>
+        <div id="budget-list" class="loading">Loading…</div>
+      </div>
+      <div class="card">
+        <div class="page-head" style="margin-bottom:8px">
+          <h2>Recent expenses</h2>
+          <a href="expenses.html" class="small">See all</a>
+        </div>
+        <div id="recent-list" class="loading">Loading…</div>
+      </div>
+    </section>
+  </main>
+  
+  <script src="js/translation8.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/expense-form.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>
