@@ -153,6 +153,8 @@ td.num, th.num { text-align: right; }
 @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .loading { color: var(--muted); padding: 20px 0; text-align: center; }
+@media (min-width: 1000px) { .admin-grid { grid-template-columns: 1.6fr 1fr; } }
+
 /* ===== دعم اللغة العربية (RTL) ===== */
 html[dir="rtl"] body {
   direction: rtl;

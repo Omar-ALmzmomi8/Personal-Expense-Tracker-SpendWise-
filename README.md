@@ -113,7 +113,12 @@ Once both servers are running, team members can test every feature in order:
 | **Expenses** | Open **Expenses** → add a new expense → edit it → filter by month/category → delete it | List and total update immediately and persist in MySQL |
 | **Budgets** | Open **Budgets** → enter a monthly limit for a category and click **Save** → refresh the page (`F5`) | Saved limit persists with accurate usage status (warning at 80%, exceeded above 100%) |
 | **Dashboard & Reports** | Open **Dashboard** and **Reports** | Total spending, total budget, bar chart, and category shares display accurately |
+| **Admin Panel** | Log in as Admin (`admin@spendwise.local`) and open `admin.html` | Add a default category, rename a category, and deactivate/activate a user account |
 | **Deactivated Account Block** | Attempt to log in with a deactivated user account | Login is blocked (`401`) with a message stating the account has been deactivated |
+
+> **Default Admin Account:**
+> * **Email:** `admin@spendwise.local`
+> * **Password:** `Admin12345` *(change before final submission via `spendwise.admin.password`)*
 
 ---
 
