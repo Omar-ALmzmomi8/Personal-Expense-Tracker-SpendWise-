@@ -110,6 +110,7 @@ Once both servers are running, team members can test every feature in order:
 | :--- | :--- | :--- |
 | **Language & Direction** | Click the **العربية / English** toggle button in the top bar | Instant switch between Arabic (RTL) and English (LTR) across all pages |
 | **Registration & Validation** | Open `register.html` and test Arabic characters, spaces, or fewer than 8 characters, then register with a valid password | Invalid inputs are rejected with clear messages; account is created when rules are met (8–64 English ASCII characters with uppercase, lowercase, and a number) |
+| **Expenses** | Open **Expenses** → add a new expense → edit it → filter by month/category → delete it | List and total update immediately and persist in MySQL |
 | **Deactivated Account Block** | Attempt to log in with a deactivated user account | Login is blocked (`401`) with a message stating the account has been deactivated |
 
 ---
