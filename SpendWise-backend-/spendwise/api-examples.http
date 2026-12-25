@@ -1,0 +1,92 @@
+### SpendWise API examples - run in IntelliJ HTTP Client or VS Code "REST Client"
+@base = http://localhost:8080
+@user = faisal@uni.edu
+@pass = Faisal2026
+
+### 1) Register (scenario step 1)
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{ "name": "Faisal Al-Harbi", "email": "{{user}}", "password": "{{pass}}" }
+
+### 2) Login check
+GET {{base}}/api/auth/me
+Authorization: Basic {{user}} {{pass}}
+
+### 3) Categories (note the id of Food)
+GET {{base}}/api/categories
+Authorization: Basic {{user}} {{pass}}
+
+### 4) Set monthly budget: Food 600 SAR
+POST {{base}}/api/budgets
+Authorization: Basic {{user}} {{pass}}
+Content-Type: application/json
+
+{ "categoryId": 1, "month": "2026-12", "limitAmount": 600 }
+
+### 5) Add an expense (scenario step 2) - response includes budgetStatus
+POST {{base}}/api/expenses
+Authorization: Basic {{user}} {{pass}}
+Content-Type: application/json
+
+{ "amount": 28, "categoryId": 1, "expenseDate": "2026-12-12", "note": "Lunch" }
+
+### 6) Push Food to 85% -> WARNING (scenario step 3)
+POST {{base}}/api/expenses
+Authorization: Basic {{user}} {{pass}}
+Content-Type: application/json
+
+{ "amount": 482, "categoryId": 1, "expenseDate": "2026-12-12", "note": "Coffee and groceries" }
+
+### 7) Invalid input -> 400 with clear messages (scenario step 5, demo error case)
+POST {{base}}/api/expenses
+Authorization: Basic {{user}} {{pass}}
+Content-Type: application/json
+
+{ "amount": -15, "categoryId": null, "expenseDate": "2030-01-01" }
+
+### 8) Edit an expense
+PUT {{base}}/api/expenses/1
+Authorization: Basic {{user}} {{pass}}
+Content-Type: application/json
+
+{ "amount": 30, "categoryId": 1, "expenseDate": "2026-12-12", "note": "Lunch (fixed)" }
+
+### 9) Delete an expense
+DELETE {{base}}/api/expenses/2
+Authorization: Basic {{user}} {{pass}}
+
+### 10) List expenses of the month, filtered by category
+GET {{base}}/api/expenses?month=2026-12&categoryId=1
+Authorization: Basic {{user}} {{pass}}
+
+### 11) Budgets with spent / remaining / level
+GET {{base}}/api/budgets?month=2026-12
+Authorization: Basic {{user}} {{pass}}
+
+### 12) Monthly report (scenario step 6)
+GET {{base}}/api/reports/monthly?month=2026-12
+Authorization: Basic {{user}} {{pass}}
+
+### 13) Normal user calls admin endpoint -> 403
+GET {{base}}/api/admin/users
+Authorization: Basic {{user}} {{pass}}
+
+### 14) Admin adds default category "Education" (scenario step 7)
+POST {{base}}/api/admin/categories
+Authorization: Basic admin@spendwise.local Admin12345
+Content-Type: application/json
+
+{ "name": "Education" }
+
+### 15) Admin deactivates an account
+PATCH {{base}}/api/admin/users/2/deactivate
+Authorization: Basic admin@spendwise.local Admin12345
+
+### 16) Trigger evening reminders now (for the demo)
+POST {{base}}/api/admin/reminders/run
+Authorization: Basic admin@spendwise.local Admin12345
+
+### 17) My reminders
+GET {{base}}/api/reminders
+Authorization: Basic {{user}} {{pass}}
